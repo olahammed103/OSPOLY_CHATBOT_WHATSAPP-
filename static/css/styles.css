@@ -1,0 +1,577 @@
+
+/* =========================================
+   OSPOLY CHATBOT
+   Premium Emerald Green and White Theme
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0;
+    background: #F3F7F6;
+    color: #202C33;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+   ========================================= */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    background: #075E54;
+    border-bottom: 1px solid #064D46;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    z-index: 10;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.app-header .branding {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.app-header h1 {
+    font-size: 15px;
+    margin: 0;
+    color: #FFFFFF;
+    line-height: 1.5;
+}
+
+.wa-dot {
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+    background: #6EE7B7;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(110, 231, 183, 0.5);
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.top-nav a,
+.top-nav .welcome {
+    color: #E2F5F0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.top-nav a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.container {
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 18px;
+}
+
+/* =========================================
+   FLASH MESSAGES
+   ========================================= */
+
+.flash-wrap {
+    margin-bottom: 14px;
+}
+
+.flash {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.flash.success {
+    background: #DDF5E9;
+    color: #12633E;
+    border: 1px solid #B6E8CE;
+}
+
+.flash.warning {
+    background: #FFF3D6;
+    color: #805500;
+    border: 1px solid #F5D994;
+}
+
+.flash.danger {
+    background: #FCE4E4;
+    color: #A51D1D;
+    border: 1px solid #F3BABA;
+}
+
+.flash.info {
+    background: #E3F0FF;
+    color: #15518A;
+    border: 1px solid #B9D9FA;
+}
+
+/* =========================================
+   CHAT LAYOUT
+   ========================================= */
+
+.chat-wrap {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 18px;
+}
+
+/* =========================================
+   QUICK QUESTIONS SIDEBAR
+   ========================================= */
+
+.qa-sidebar {
+    background: #FFFFFF;
+    border: 1px solid #E0EAE6;
+    border-radius: 15px;
+    padding: 15px;
+    height: 75vh;
+    overflow: auto;
+    box-shadow: 0 3px 12px rgba(20, 70, 55, 0.05);
+}
+
+.sidebar-header {
+    font-weight: 700;
+    font-size: 16px;
+    color: #075E54;
+    margin-bottom: 12px;
+}
+
+.qa-select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 9px;
+    border: 1px solid #D3E2DC;
+    background: #F7FAF9;
+    color: #202C33;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.qa-select:focus {
+    border-color: #128C7E;
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.12);
+}
+
+.qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.qa-item {
+    background: #F4F9F7;
+    border: 1px solid #E0EAE6;
+    color: #344B43;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.2s ease;
+}
+
+.qa-item:hover {
+    background: #E3F4EE;
+    border-color: #128C7E;
+    color: #075E54;
+}
+
+/* =========================================
+   MAIN CHAT SECTION
+   ========================================= */
+
+.chat-section {
+    display: flex;
+    flex-direction: column;
+    height: 75vh;
+    min-height: 400px;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E0EAE6;
+    border-radius: 14px;
+    padding: 13px 15px;
+    box-shadow: 0 3px 12px rgba(20, 70, 55, 0.05);
+}
+
+.avatar {
+    font-size: 21px;
+}
+
+.title {
+    font-weight: 700;
+    color: #075E54;
+    font-size: 15px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #71847C;
+    margin-top: 3px;
+}
+
+/* =========================================
+   CHAT MESSAGE WINDOW
+   ========================================= */
+
+.chat-window {
+    flex: 1;
+    margin-top: 12px;
+    padding: 16px;
+    background: #EAF2EF;
+    border: 1px solid #DCE8E2;
+    border-radius: 14px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.msg {
+    max-width: 75%;
+    padding: 11px 14px;
+    border-radius: 13px;
+    line-height: 1.5;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.msg.user {
+    background: #075E54;
+    color: #FFFFFF;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.msg.bot {
+    background: #FFFFFF;
+    color: #263C34;
+    margin-right: auto;
+    border: 1px solid #E0EAE6;
+    border-bottom-left-radius: 4px;
+}
+
+/* =========================================
+   MESSAGE INPUT AND SEND BUTTON
+   ========================================= */
+
+.composer {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border-radius: 11px;
+    border: 1px solid #D3E2DC;
+    background: #FFFFFF;
+    color: #202C33;
+    font-size: 14px;
+    outline: none;
+}
+
+.composer input:focus {
+    border-color: #128C7E;
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.10);
+}
+
+.composer input::placeholder {
+    color: #98A9A1;
+}
+
+.composer button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 11px;
+    background: #075E54;
+    color: #FFFFFF;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.composer button:hover {
+    background: #128C7E;
+}
+
+/* =========================================
+   ADMIN CARDS AND LOGIN
+   ========================================= */
+
+.auth-card,
+.card {
+    background: #FFFFFF;
+    border: 1px solid #E0EAE6;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(20, 70, 55, 0.05);
+}
+
+.auth-card {
+    max-width: 430px;
+    margin: 50px auto;
+}
+
+.auth-card h2,
+.card h2 {
+    margin-top: 0;
+    color: #075E54;
+    font-size: 20px;
+}
+
+.auth-card form,
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.auth-card label,
+.card label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344B43;
+}
+
+.auth-card input,
+.card textarea,
+.card input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid #D3E2DC;
+    background: #F9FBFA;
+    color: #202C33;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-card input:focus,
+.card textarea:focus,
+.card input:focus {
+    border-color: #128C7E;
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.10);
+}
+
+.card textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.auth-card button,
+.card button,
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    background: #075E54;
+    color: #FFFFFF;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.auth-card button:hover,
+.card button:hover,
+.btn:hover {
+    background: #128C7E;
+}
+
+.btn.danger {
+    background: #C0392B;
+    color: #FFFFFF;
+}
+
+.btn.danger:hover {
+    background: #A5281D;
+}
+
+.btn.primary {
+    background: #128C7E;
+    color: #FFFFFF;
+}
+
+.btn.primary:hover {
+    background: #075E54;
+}
+
+/* =========================================
+   ADMIN DASHBOARD
+   ========================================= */
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   Q&A TABLE
+   ========================================= */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.table th,
+.table td {
+    border-bottom: 1px solid #E5EDE9;
+    padding: 11px 9px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.table th {
+    background: #EAF4F0;
+    color: #075E54;
+    font-weight: 700;
+}
+
+.table tr:hover td {
+    background: #F7FAF9;
+}
+
+.table .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.table .actions form {
+    margin: 0;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+    padding: 20px 16px;
+    text-align: center;
+    color: #71847C;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .chat-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .qa-sidebar {
+        height: auto;
+        max-height: 300px;
+    }
+
+    .chat-section {
+        height: 70vh;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .app-header h1 {
+        font-size: 12px;
+    }
+
+    .top-nav {
+        gap: 14px;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin: 14px auto;
+    }
+
+    .chat-section {
+        height: 68vh;
+        min-height: 380px;
+    }
+
+    .msg {
+        max-width: 88%;
+    }
+
+    .composer button {
+        padding: 11px 15px;
+    }
+
+    .auth-card,
+    .card {
+        padding: 14px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 6px;
+    }
+
+}
